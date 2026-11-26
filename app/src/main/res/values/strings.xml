@@ -126,4 +126,16 @@
     <string name="source_wikipedia">Source: Wikipedia (CC BY-SA)</string>
     <string name="breed_loading">Loading breed information…</string>
     <string name="content_desc_breed_photo">Breed photo</string>
+
+    <!-- Reminders (WorkManager notifications) -->
+    <string name="notif_channel_name">Reminders</string>
+    <string name="notif_channel_description">Vaccines, vet visits and medications that are coming soon</string>
+    <string name="notif_title">%1$s · %2$s</string>
+    <string name="notif_type_vaccine">Vaccine reminder</string>
+    <string name="notif_type_visit">Vet visit reminder</string>
+    <string name="notif_type_medication">Medication reminder</string>
+    <string name="notif_vaccine">%1$s is due on %2$s</string>
+    <string name="notif_visit">Vet visit on %1$s</string>
+    <string name="notif_visit_reason">%1$s on %2$s</string>
+    <string name="notif_medication">%1$s ends on %2$s</string>
 </resources>

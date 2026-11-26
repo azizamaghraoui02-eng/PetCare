@@ -1,10 +1,16 @@
 package com.example.petcare.ui;
 
+import android.Manifest;
 import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 
 import com.example.petcare.R;
 import com.example.petcare.data.AppDatabase;
@@ -14,6 +20,7 @@ import com.example.petcare.databinding.ActivityMainBinding;
 import com.example.petcare.ui.adapter.PetAdapter;
 import com.example.petcare.util.AppExecutors;
 import com.example.petcare.util.PhotoUtils;
+import com.example.petcare.util.Reminders;
 import com.example.petcare.util.SessionManager;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.snackbar.Snackbar;
@@ -30,6 +37,15 @@ public class MainActivity extends AppCompatActivity implements PetAdapter.Listen
     private PetAdapter adapter;
     private PetDao petDao;
     private long userId;
+
+    /** Android 13+ asks the user before an app may post notifications. */
+    private final ActivityResultLauncher<String> notificationPermission =
+            registerForActivityResult(new ActivityResultContracts.RequestPermission(),
+                    granted -> {
+                        if (granted) {
+                            Reminders.checkNow(this);
+                        }
+                    });
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -51,12 +67,25 @@ public class MainActivity extends AppCompatActivity implements PetAdapter.Listen
         binding.petsRecycler.setAdapter(adapter);
         binding.addPetFab.setOnClickListener(v ->
                 startActivity(new Intent(this, AddEditPetActivity.class)));
+
+        requestNotifications();
+    }
+
+    private void requestNotifications() {
+        boolean needsPermission = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+                && ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
+                != PackageManager.PERMISSION_GRANTED;
+        if (needsPermission) {
+            notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS);
+        }
     }
 
     @Override
     protected void onResume() {
         super.onResume();
         loadPets();
+        // Check for due reminders every time the home screen is shown.
+        Reminders.checkNow(this);
     }
 
     private void loadPets() {

@@ -36,6 +36,15 @@
             android:name=".ui.AddEditPetActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".ui.PetDetailsActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ui.AddRecordActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>

@@ -73,9 +73,8 @@ public class MainActivity extends AppCompatActivity implements PetAdapter.Listen
 
     @Override
     public void onPetClick(Pet pet) {
-        // Temporary: the details screen arrives in the next step.
-        Intent intent = new Intent(this, AddEditPetActivity.class);
-        intent.putExtra(AddEditPetActivity.EXTRA_PET_ID, pet.id);
+        Intent intent = new Intent(this, PetDetailsActivity.class);
+        intent.putExtra(PetDetailsActivity.EXTRA_PET_ID, pet.id);
         startActivity(intent);
     }
 

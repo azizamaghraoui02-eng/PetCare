@@ -58,4 +58,67 @@
     <string name="species_other">Other</string>
     <string name="years_short">%1$d y</string>
     <string name="months_short">%1$d m</string>
+
+    <!-- Pet details -->
+    <string name="label_age">Age</string>
+    <string name="label_latest_weight">Latest weight</string>
+    <string name="label_next_vaccine">Next vaccine</string>
+    <string name="value_none">—</string>
+    <string name="next_vaccine_none">None</string>
+    <string name="badge_up_to_date">Up to date</string>
+    <string name="badge_due_soon">Vaccine due soon</string>
+    <string name="badge_overdue">Vaccines overdue</string>
+    <string name="badge_no_vaccines">No vaccines yet</string>
+    <string name="add_record">Add record</string>
+
+    <!-- Record tabs -->
+    <string name="tab_vaccines">Vaccines</string>
+    <string name="tab_visits">Visits</string>
+    <string name="tab_medications">Meds</string>
+    <string name="tab_weight">Weight</string>
+
+    <!-- Record form -->
+    <string name="title_add_vaccine">Add vaccine</string>
+    <string name="title_edit_vaccine">Edit vaccine</string>
+    <string name="title_add_visit">Add vet visit</string>
+    <string name="title_edit_visit">Edit vet visit</string>
+    <string name="title_add_medication">Add medication</string>
+    <string name="title_edit_medication">Edit medication</string>
+    <string name="title_add_weight">Add weight</string>
+    <string name="title_edit_weight">Edit weight</string>
+    <string name="hint_vaccine_name">Vaccine name</string>
+    <string name="hint_visit_reason">Reason</string>
+    <string name="hint_medication_name">Medication name</string>
+    <string name="hint_date_given">Date given</string>
+    <string name="hint_next_due">Next due</string>
+    <string name="hint_visit_date">Visit date</string>
+    <string name="hint_start_date">Start date</string>
+    <string name="hint_end_date">End date</string>
+    <string name="hint_weight_kg">Weight (kg)</string>
+    <string name="hint_weight_date">Measurement date</string>
+    <string name="hint_cost">Cost (TND)</string>
+    <string name="hint_dose">Dose</string>
+    <string name="hint_vet">Vet name</string>
+    <string name="hint_notes">Notes</string>
+    <string name="error_number">Please enter a valid number</string>
+    <string name="error_positive">Please enter a value greater than zero</string>
+    <string name="error_end_after_start">The end date must be after the start date</string>
+    <string name="error_next_due_after">The next due date must be after the given date</string>
+    <string name="record_saved">Record saved</string>
+    <string name="delete_record_title">Delete record?</string>
+    <string name="delete_record_message">This record will be permanently deleted.</string>
+    <string name="record_deleted">Record deleted</string>
+    <string name="content_desc_edit_record">Edit record</string>
+    <string name="content_desc_delete_record">Delete record</string>
+    <string name="empty_vaccines">No vaccines yet.\nTap + to add one.</string>
+    <string name="empty_visits">No vet visits yet.\nTap + to add one.</string>
+    <string name="empty_medications">No medications yet.\nTap + to add one.</string>
+    <string name="empty_weights">No weight entries yet.\nTap + to add one.</string>
+    <string name="record_given">Given %1$s</string>
+    <string name="record_next_due">Next due %1$s</string>
+    <string name="record_start">Start %1$s</string>
+    <string name="record_end">End %1$s</string>
+    <string name="record_cost">Cost: %1$s TND</string>
+    <string name="record_weight">%1$s kg</string>
+    <string name="chart_weight_title">Weight over time</string>
 </resources>

@@ -276,14 +276,28 @@ public class PetDetailsActivity extends AppCompatActivity {
         binding.breedCredit.setVisibility(View.INVISIBLE);
         binding.breedImage.setVisibility(View.GONE);
         binding.breedProgress.setVisibility(View.VISIBLE);
-        if ("dog".equals(pet.species) && pet.breed != null && !pet.breed.trim().isEmpty()) {
-            // A bare dog breed name often matches the wrong Wikipedia article
+        String speciesWord = speciesWord(pet.species);
+        if (speciesWord != null && pet.breed != null && !pet.breed.trim().isEmpty()) {
+            // A bare breed name often matches the wrong Wikipedia article
             // ("Labrador" is the Canadian region), so we first try
-            // "{breed} dog" ("Labrador Retriever") and then the plain name
-            // ("Afghan Hound") for breeds whose page is already exact.
-            fetchSummary(query + " dog", query, true, requestId);
+            // "{breed} dog" ("Labrador Retriever", "Siamese cat") and then the
+            // plain name ("Afghan Hound") for breeds whose page is exact.
+            fetchSummary(query + speciesWord, query, true, requestId);
         } else {
             fetchSummary(query, null, true, requestId);
+        }
+    }
+
+    private static String speciesWord(String species) {
+        switch (species) {
+            case "dog":
+                return " dog";
+            case "cat":
+                return " cat";
+            case "bird":
+                return " bird";
+            default:
+                return null;
         }
     }
 

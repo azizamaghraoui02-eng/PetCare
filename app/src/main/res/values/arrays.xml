@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Species / sex choices -->
+    <string-array name="species_names">
+        <item>Dog</item>
+        <item>Cat</item>
+        <item>Bird</item>
+        <item>Other</item>
+    </string-array>
+
+    <string-array name="sex_names">
+        <item>Male</item>
+        <item>Female</item>
+        <item>Unknown</item>
+    </string-array>
+
+    <!-- Local fallback list for cats (the user can still type any breed manually). -->
+    <string-array name="cat_breeds">
+        <item>Abyssinian</item>
+        <item>American Bobtail</item>
+        <item>American Curl</item>
+        <item>American Shorthair</item>
+        <item>Bengal</item>
+        <item>Birman</item>
+        <item>Bombay</item>
+        <item>British Shorthair</item>
+        <item>Burmese</item>
+        <item>Chartreux</item>
+        <item>Devon Rex</item>
+        <item>Egyptian Mau</item>
+        <item>Exotic Shorthair</item>
+        <item>Maine Coon</item>
+        <item>Manx</item>
+        <item>Norwegian Forest Cat</item>
+        <item>Persian</item>
+        <item>Ragdoll</item>
+        <item>Russian Blue</item>
+        <item>Scottish Fold</item>
+        <item>Siamese</item>
+        <item>Siberian</item>
+        <item>Sphynx</item>
+        <item>Tonkinese</item>
+        <item>Turkish Angora</item>
+    </string-array>
+
+    <!-- Local fallback list for birds. -->
+    <string-array name="bird_species">
+        <item>African Grey Parrot</item>
+        <item>Amazon Parrot</item>
+        <item>Budgerigar</item>
+        <item>Canary</item>
+        <item>Cockatiel</item>
+        <item>Cockatoo</item>
+        <item>Conure</item>
+        <item>Dove</item>
+        <item>Eclectus Parrot</item>
+        <item>Finch</item>
+        <item>Lovebird</item>
+        <item>Macaw</item>
+        <item>Parakeet</item>
+        <item>Quaker Parrot</item>
+        <item>Senegal Parrot</item>
+    </string-array>
+</resources>

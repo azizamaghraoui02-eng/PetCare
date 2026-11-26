@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Base theme: colors (light + night variants), Comic Neue font, Material 3. -->
+    <style name="Theme.PetCare.Base" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorOnPrimary">@color/on_primary</item>
+        <item name="colorPrimaryContainer">@color/primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/on_primary_container</item>
+
+        <item name="colorSecondary">@color/secondary</item>
+        <item name="colorOnSecondary">@color/on_secondary</item>
+        <item name="colorSecondaryContainer">@color/secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/on_secondary_container</item>
+
+        <item name="android:colorBackground">@color/background</item>
+        <item name="colorSurface">@color/surface</item>
+        <item name="colorOnSurface">@color/on_surface</item>
+        <item name="colorSurfaceVariant">@color/surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/on_surface_variant</item>
+        <item name="colorOutline">@color/outline</item>
+        <item name="colorError">@color/error</item>
+        <item name="colorOnError">@color/on_error</item>
+
+        <item name="android:windowBackground">@color/background</item>
+        <item name="android:statusBarColor">@color/background</item>
+        <item name="android:navigationBarColor">@color/background</item>
+        <item name="android:forceDarkAllowed">false</item>
+        <item name="android:windowSoftInputMode">adjustResize</item>
+
+        <!-- One single font for the whole app (Comic Neue, SIL OFL). -->
+        <item name="android:fontFamily">@font/comic_neue</item>
+        <item name="fontFamily">@font/comic_neue</item>
+
+        <item name="textAppearanceDisplayLarge">@style/TextAppearance.PetCare.DisplayLarge</item>
+        <item name="textAppearanceDisplayMedium">@style/TextAppearance.PetCare.DisplayMedium</item>
+        <item name="textAppearanceDisplaySmall">@style/TextAppearance.PetCare.DisplaySmall</item>
+        <item name="textAppearanceHeadlineLarge">@style/TextAppearance.PetCare.HeadlineLarge</item>
+        <item name="textAppearanceHeadlineMedium">@style/TextAppearance.PetCare.HeadlineMedium</item>
+        <item name="textAppearanceHeadlineSmall">@style/TextAppearance.PetCare.HeadlineSmall</item>
+        <item name="textAppearanceTitleLarge">@style/TextAppearance.PetCare.TitleLarge</item>
+        <item name="textAppearanceTitleMedium">@style/TextAppearance.PetCare.TitleMedium</item>
+        <item name="textAppearanceTitleSmall">@style/TextAppearance.PetCare.TitleSmall</item>
+        <item name="textAppearanceBodyLarge">@style/TextAppearance.PetCare.BodyLarge</item>
+        <item name="textAppearanceBodyMedium">@style/TextAppearance.PetCare.BodyMedium</item>
+        <item name="textAppearanceBodySmall">@style/TextAppearance.PetCare.BodySmall</item>
+        <item name="textAppearanceLabelLarge">@style/TextAppearance.PetCare.LabelLarge</item>
+        <item name="textAppearanceLabelMedium">@style/TextAppearance.PetCare.LabelMedium</item>
+        <item name="textAppearanceLabelSmall">@style/TextAppearance.PetCare.LabelSmall</item>
+
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.PetCare.Dialog</item>
+    </style>
+
+    <!-- Light-mode specific window decorations. -->
+    <style name="Theme.PetCare" parent="Theme.PetCare.Base">
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+
+    <style name="TextAppearance.PetCare.DisplayLarge" parent="TextAppearance.Material3.DisplayLarge">
+        <item name="android:fontFamily">@font/comic_neue</item>
+        <item name="fontFamily">@font/comic_neue</item>
+    </style>
+    <style name="TextAppearance.PetCare.DisplayMedium" parent="TextAppearance.Material3.DisplayMedium">
+        <item name="android:fontFamily">@font/comic_neue</item>
+        <item name="fontFamily">@font/comic_neue</item>
+    </style>
+    <style name="TextAppearance.PetCare.DisplaySmall" parent="TextAppearance.Material3.DisplaySmall">
+        <item name="android:fontFamily">@font/comic_neue</item>
+        <item name="fontFamily">@font/comic_neue</item>
+    </style>
+    <style name="TextAppearance.PetCare.HeadlineLarge" parent="TextAppearance.Material3.HeadlineLarge">
+        <item name="android:fontFamily">@font/comic_neue</item>
+        <item name="fontFamily">@font/comic_neue</item>
+    </style>
+    <style name="TextAppearance.PetCare.HeadlineMedium" parent="TextAppearance.Material3.HeadlineMedium">
+        <item name="android:fontFamily">@font/comic_neue</item>
+        <item name="fontFamily">@font/comic_neue</item>
+    </style>
+    <style name="TextAppearance.PetCare.HeadlineSmall" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="android:fontFamily">@font/comic_neue</item>
+        <item name="fontFamily">@font/comic_neue</item>
+    </style>
+    <style name="TextAppearance.PetCare.TitleLarge" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:fontFamily">@font/comic_neue</item>
+        <item name="fontFamily">@font/comic_neue</item>
+    </style>
+    <style name="TextAppearance.PetCare.TitleMedium" parent="TextAppearance.Material3.TitleMedium">
+        <item name="android:fontFamily">@font/comic_neue</item>
+        <item name="fontFamily">@font/comic_neue</item>
+    </style>
+    <style name="TextAppearance.PetCare.TitleSmall" parent="TextAppearance.Material3.TitleSmall">
+        <item name="android:fontFamily">@font/comic_neue</item>
+        <item name="fontFamily">@font/comic_neue</item>
+    </style>
+    <style name="TextAppearance.PetCare.BodyLarge" parent="TextAppearance.Material3.BodyLarge">
+        <item name="android:fontFamily">@font/comic_neue</item>
+        <item name="fontFamily">@font/comic_neue</item>
+    </style>
+    <style name="TextAppearance.PetCare.BodyMedium" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:fontFamily">@font/comic_neue</item>
+        <item name="fontFamily">@font/comic_neue</item>
+    </style>
+    <style name="TextAppearance.PetCare.BodySmall" parent="TextAppearance.Material3.BodySmall">
+        <item name="android:fontFamily">@font/comic_neue</item>
+        <item name="fontFamily">@font/comic_neue</item>
+    </style>
+    <style name="TextAppearance.PetCare.LabelLarge" parent="TextAppearance.Material3.LabelLarge">
+        <item name="android:fontFamily">@font/comic_neue</item>
+        <item name="fontFamily">@font/comic_neue</item>
+    </style>
+    <style name="TextAppearance.PetCare.LabelMedium" parent="TextAppearance.Material3.LabelMedium">
+        <item name="android:fontFamily">@font/comic_neue</item>
+        <item name="fontFamily">@font/comic_neue</item>
+    </style>
+    <style name="TextAppearance.PetCare.LabelSmall" parent="TextAppearance.Material3.LabelSmall">
+        <item name="android:fontFamily">@font/comic_neue</item>
+        <item name="fontFamily">@font/comic_neue</item>
+    </style>
+
+    <style name="TextAppearance.PetCare.Tab" parent="TextAppearance.Material3.TitleSmall">
+        <item name="android:fontFamily">@font/comic_neue</item>
+        <item name="fontFamily">@font/comic_neue</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+
+    <style name="ThemeOverlay.PetCare.Dialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="android:fontFamily">@font/comic_neue</item>
+        <item name="fontFamily">@font/comic_neue</item>
+    </style>
+
+</resources>

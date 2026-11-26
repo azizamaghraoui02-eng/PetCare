@@ -25,6 +25,20 @@
     <color name="card_bg_alt">#FFF4FA</color>
     <color name="photo_placeholder">#E6EFFF</color>
     <color name="accent_blue">#82AFFA</color>
+    <color name="accent_pink">#FF86C8</color>
+
+    <!-- Soft surfaces used by the "cute" redesign. -->
+    <color name="screen_gradient_top">#F3F7FF</color>
+    <color name="screen_gradient_mid">#F8F4FF</color>
+    <color name="screen_gradient_bottom">#FFF0F8</color>
+    <color name="hero_gradient_start">#E9F2FF</color>
+    <color name="hero_gradient_end">#FFE7F3</color>
+    <color name="metric_chip_bg">#B8FFFFFF</color>
+    <color name="card_soft_blue">#E8F1FF</color>
+    <color name="card_soft_pink">#FFE9F4</color>
+    <color name="card_soft_mint">#E6F8F0</color>
+    <color name="card_soft_lilac">#F0EBFF</color>
+    <color name="card_soft_gold">#FFF4DE</color>
 
     <color name="status_green">#2E9E5B</color>
     <color name="status_orange">#E58A00</color>

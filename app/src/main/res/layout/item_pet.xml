@@ -6,11 +6,9 @@
     android:layout_margin="6dp"
     android:clickable="true"
     android:focusable="true"
-    app:cardBackgroundColor="@color/card_bg"
-    app:cardCornerRadius="20dp"
-    app:cardElevation="1dp"
-    app:strokeColor="@color/primary_container"
-    app:strokeWidth="1dp">
+    app:cardBackgroundColor="@color/card_soft_blue"
+    app:cardCornerRadius="24dp"
+    app:cardElevation="0dp">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -21,11 +19,13 @@
 
         <com.google.android.material.imageview.ShapeableImageView
             android:id="@+id/petPhoto"
-            android:layout_width="92dp"
-            android:layout_height="92dp"
+            android:layout_width="88dp"
+            android:layout_height="88dp"
             android:contentDescription="@string/content_desc_pet_photo"
             android:scaleType="centerCrop"
-            app:shapeAppearanceOverlay="@style/ShapeAppearance.PetCare.Circle" />
+            app:shapeAppearanceOverlay="@style/ShapeAppearance.PetCare.Circle"
+            app:strokeColor="@color/card_bg"
+            app:strokeWidth="3dp" />
 
         <TextView
             android:id="@+id/petName"
@@ -52,7 +52,7 @@
             android:id="@+id/petAge"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
+            android:layout_marginTop="6dp"
             android:background="@drawable/bg_age_chip"
             android:paddingStart="10dp"
             android:paddingTop="2dp"

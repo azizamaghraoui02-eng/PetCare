@@ -34,6 +34,15 @@ public class PetAdapter extends RecyclerView.Adapter<PetAdapter.PetViewHolder> {
     private final List<Pet> pets = new ArrayList<>();
     private final Listener listener;
 
+    // Each card gets a different pastel colour, cycling through this list.
+    private static final int[] CARD_COLORS = {
+            R.color.card_soft_blue,
+            R.color.card_soft_pink,
+            R.color.card_soft_mint,
+            R.color.card_soft_lilac,
+            R.color.card_soft_gold
+    };
+
     public PetAdapter(Listener listener) {
         this.listener = listener;
     }
@@ -54,7 +63,7 @@ public class PetAdapter extends RecyclerView.Adapter<PetAdapter.PetViewHolder> {
 
     @Override
     public void onBindViewHolder(@NonNull PetViewHolder holder, int position) {
-        holder.bind(pets.get(position));
+        holder.bind(pets.get(position), position);
     }
 
     @Override
@@ -77,8 +86,10 @@ public class PetAdapter extends RecyclerView.Adapter<PetAdapter.PetViewHolder> {
             });
         }
 
-        void bind(Pet pet) {
+        void bind(Pet pet, int position) {
             Context context = binding.getRoot().getContext();
+            binding.getRoot().setCardBackgroundColor(
+                    ContextCompat.getColor(context, CARD_COLORS[position % CARD_COLORS.length]));
             binding.petName.setText(pet.name);
 
             String species = PetUtils.speciesLabel(context, pet.species);

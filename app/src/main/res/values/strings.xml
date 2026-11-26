@@ -34,6 +34,7 @@
 
     <!-- Pets -->
     <string name="my_pets">My pets</string>
+    <string name="my_pets_subtitle">Your little friends, all in one place</string>
     <string name="add_pet">Add pet</string>
     <string name="edit_pet">Edit pet</string>
     <string name="hint_pet_name">Pet name</string>

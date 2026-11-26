@@ -138,4 +138,14 @@
     <string name="notif_visit">Vet visit on %1$s</string>
     <string name="notif_visit_reason">%1$s on %2$s</string>
     <string name="notif_medication">%1$s ends on %2$s</string>
+
+    <!-- Settings -->
+    <string name="settings_appearance">Appearance</string>
+    <string name="settings_appearance_body">Choose how PetCare looks on this phone.</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="theme_follow_system">Follow system</string>
+    <string name="action_logout">Log out</string>
+    <string name="logout_title">Log out?</string>
+    <string name="logout_message">Your pets stay on this phone. You can log in again at any time.</string>
 </resources>

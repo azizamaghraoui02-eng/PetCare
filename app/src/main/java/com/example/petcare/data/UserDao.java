@@ -22,4 +22,10 @@ public interface UserDao {
 
     @Query("SELECT * FROM users WHERE id = :userId LIMIT 1")
     User findById(long userId);
+
+    @Query("SELECT COUNT(*) FROM users WHERE email = :email AND id != :userId")
+    int countByEmailExcept(String email, long userId);
+
+    @Query("UPDATE users SET name = :name, email = :email WHERE id = :userId")
+    int updateProfile(long userId, String name, String email);
 }

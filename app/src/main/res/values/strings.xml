@@ -28,5 +28,34 @@
     <string name="error_password_length">Password must be at least 8 characters</string>
     <string name="error_password_chars">Password must contain at least one letter and one digit</string>
     <string name="error_generic">Something went wrong. Please try again.</string>
-    <string name="login_coming_soon">Login is enabled once the local database is added.</string>
+    <string name="error_login_failed">Incorrect email or password</string>
+    <string name="error_email_used">This email is already registered</string>
+    <string name="error_locked">Too many failed attempts. Try again in %1$d s.</string>
+
+    <!-- Pets -->
+    <string name="my_pets">My pets</string>
+    <string name="add_pet">Add pet</string>
+    <string name="edit_pet">Edit pet</string>
+    <string name="hint_pet_name">Pet name</string>
+    <string name="hint_species">Species</string>
+    <string name="hint_breed">Breed</string>
+    <string name="hint_birth_date">Birth date</string>
+    <string name="hint_sex">Sex</string>
+    <string name="choose_photo">Choose photo</string>
+    <string name="error_birth_future">The birth date cannot be in the future</string>
+    <string name="error_photo">The photo could not be copied. Please try another image.</string>
+    <string name="pet_saved">Pet saved</string>
+    <string name="pet_deleted">Pet deleted</string>
+    <string name="delete_pet_title">Delete pet?</string>
+    <string name="delete_pet_message">This will also delete all vaccines, visits, medications and weights of this pet.</string>
+    <string name="empty_pets_title">No pets yet</string>
+    <string name="empty_pets_message">Add your first one!</string>
+    <string name="content_desc_pet_photo">Pet photo</string>
+    <string name="action_add_pet">Add a pet</string>
+    <string name="species_dog">Dog</string>
+    <string name="species_cat">Cat</string>
+    <string name="species_bird">Bird</string>
+    <string name="species_other">Other</string>
+    <string name="years_short">%1$d y</string>
+    <string name="months_short">%1$d m</string>
 </resources>

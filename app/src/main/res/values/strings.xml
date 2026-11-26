@@ -11,4 +11,22 @@
     <string name="action_add">Add</string>
     <string name="error_network">No internet connection. Some information is unavailable.</string>
     <string name="not_implemented">Coming soon</string>
+
+    <string name="hint_name">Full name</string>
+    <string name="hint_email">Email</string>
+    <string name="hint_password">Password</string>
+    <string name="login">Log in</string>
+    <string name="register">Create account</string>
+    <string name="no_account_yet">No account yet? Create one</string>
+    <string name="already_have_account">Already have an account? Log in</string>
+    <string name="welcome_back">Welcome back!</string>
+    <string name="login_subtitle">Your pets\' health, all in one place</string>
+    <string name="register_subtitle">Create your free PetCare account</string>
+    <string name="password_hint">At least 8 characters, with one letter and one digit</string>
+    <string name="error_required">This field is required</string>
+    <string name="error_email_invalid">Please enter a valid email address</string>
+    <string name="error_password_length">Password must be at least 8 characters</string>
+    <string name="error_password_chars">Password must contain at least one letter and one digit</string>
+    <string name="error_generic">Something went wrong. Please try again.</string>
+    <string name="login_coming_soon">Login is enabled once the local database is added.</string>
 </resources>

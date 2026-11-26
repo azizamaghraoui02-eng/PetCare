@@ -7,6 +7,7 @@ import androidx.viewpager2.adapter.FragmentStateAdapter;
 
 import com.example.petcare.data.Record;
 import com.example.petcare.ui.fragment.RecordsFragment;
+import com.example.petcare.ui.fragment.WeightFragment;
 
 /**
  * Provides the four tabs of the pet details screen: vaccines, vet visits,
@@ -29,7 +30,11 @@ public class RecordPagerAdapter extends FragmentStateAdapter {
     @NonNull
     @Override
     public Fragment createFragment(int position) {
-        return RecordsFragment.newInstance(petId, TYPES[position]);
+        String type = TYPES[position];
+        if (Record.TYPE_WEIGHT.equals(type)) {
+            return WeightFragment.newInstance(petId);
+        }
+        return RecordsFragment.newInstance(petId, type);
     }
 
     @Override

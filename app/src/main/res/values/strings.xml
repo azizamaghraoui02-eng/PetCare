@@ -121,4 +121,9 @@
     <string name="record_cost">Cost: %1$s TND</string>
     <string name="record_weight">%1$s kg</string>
     <string name="chart_weight_title">Weight over time</string>
+
+    <!-- Breed information (Wikipedia) -->
+    <string name="source_wikipedia">Source: Wikipedia (CC BY-SA)</string>
+    <string name="breed_loading">Loading breed information…</string>
+    <string name="content_desc_breed_photo">Breed photo</string>
 </resources>

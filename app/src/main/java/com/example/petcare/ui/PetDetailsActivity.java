@@ -5,6 +5,7 @@ import android.content.res.ColorStateList;
 import android.os.Bundle;
 import android.view.View;
 
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 
@@ -16,17 +17,27 @@ import com.example.petcare.data.PetDao;
 import com.example.petcare.data.Record;
 import com.example.petcare.data.RecordDao;
 import com.example.petcare.databinding.ActivityPetDetailsBinding;
+import com.example.petcare.net.ApiClient;
+import com.example.petcare.net.DogImageResponse;
+import com.example.petcare.net.WikiSearchResponse;
+import com.example.petcare.net.WikiSummary;
 import com.example.petcare.ui.adapter.RecordPagerAdapter;
 import com.example.petcare.util.AppExecutors;
 import com.example.petcare.util.DateUtils;
+import com.example.petcare.util.DogBreedCache;
 import com.example.petcare.util.PetUtils;
 import com.example.petcare.util.PhotoUtils;
 import com.example.petcare.util.SessionManager;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import com.google.android.material.snackbar.Snackbar;
 import com.google.android.material.tabs.TabLayoutMediator;
 
 import java.io.File;
 import java.util.List;
+
+import retrofit2.Call;
+import retrofit2.Callback;
+import retrofit2.Response;
 
 /**
  * Pet details: header (photo, name, age, latest weight, next vaccine and a
@@ -51,6 +62,10 @@ public class PetDetailsActivity extends AppCompatActivity {
     private long userId;
     private long petId;
     private Pet pet;
+
+    /** Breed card: which query is loaded and a counter to ignore stale answers. */
+    private String breedQuery;
+    private int breedRequestId;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -170,6 +185,7 @@ public class PetDetailsActivity extends AppCompatActivity {
 
         bindPhoto();
         bindVaccineSummary(vaccines);
+        loadBreedInfo();
     }
 
     private void bindPhoto() {
@@ -229,6 +245,218 @@ public class PetDetailsActivity extends AppCompatActivity {
         binding.statusBadge.setText(textRes);
         binding.statusBadge.setBackgroundTintList(
                 ColorStateList.valueOf(ContextCompat.getColor(this, colorRes)));
+    }
+
+    // ---------- Breed information (Wikipedia + Dog CEO) ----------
+
+    /**
+     * The card shows the Wikipedia summary of the breed (or of the species
+     * when no breed is filled). For dogs, the picture is replaced by a random
+     * photo of that breed from Dog CEO.
+     */
+    private void loadBreedInfo() {
+        if (pet == null) {
+            return;
+        }
+        String query = breedQueryFor(pet);
+        if (query == null) {
+            binding.breedCard.setVisibility(View.GONE);
+            return;
+        }
+        if (query.equals(breedQuery) && binding.breedCard.getVisibility() == View.VISIBLE) {
+            return; // already loaded (or already showing an error)
+        }
+
+        breedQuery = query;
+        final int requestId = ++breedRequestId;
+
+        binding.breedCard.setVisibility(View.VISIBLE);
+        binding.breedTitle.setText(query);
+        binding.breedExtract.setText(R.string.breed_loading);
+        binding.breedCredit.setVisibility(View.INVISIBLE);
+        binding.breedImage.setVisibility(View.GONE);
+        binding.breedProgress.setVisibility(View.VISIBLE);
+        if ("dog".equals(pet.species) && pet.breed != null && !pet.breed.trim().isEmpty()) {
+            // A bare dog breed name often matches the wrong Wikipedia article
+            // ("Labrador" is the Canadian region), so we first try
+            // "{breed} dog" ("Labrador Retriever") and then the plain name
+            // ("Afghan Hound") for breeds whose page is already exact.
+            fetchSummary(query + " dog", query, true, requestId);
+        } else {
+            fetchSummary(query, null, true, requestId);
+        }
+    }
+
+    private static String breedQueryFor(Pet pet) {
+        if (pet.breed != null && !pet.breed.trim().isEmpty()) {
+            return pet.breed.trim();
+        }
+        switch (pet.species) {
+            case "dog":
+                return "Dog";
+            case "cat":
+                return "Cat";
+            case "bird":
+                return "Bird";
+            default:
+                return null;
+        }
+    }
+
+    private void fetchSummary(String title, String fallbackTitle, boolean allowSearch,
+                              int requestId) {
+        ApiClient.wikipedia().summary(title, ApiClient.USER_AGENT)
+                .enqueue(new Callback<WikiSummary>() {
+                    @Override
+                    public void onResponse(@NonNull Call<WikiSummary> call,
+                                           @NonNull Response<WikiSummary> response) {
+                        if (requestId != breedRequestId || isFinishing()) {
+                            return;
+                        }
+                        WikiSummary summary = response.body();
+                        if (response.isSuccessful() && summary != null) {
+                            if ("disambiguation".equals(summary.type) && allowSearch) {
+                                searchWikiTitle(title, requestId);
+                            } else {
+                                showBreedSummary(summary, requestId);
+                            }
+                        } else if (response.code() == 404 && fallbackTitle != null) {
+                            fetchSummary(fallbackTitle, null, allowSearch, requestId);
+                        } else if (response.code() == 404 && allowSearch) {
+                            // No exact page: ask Wikipedia for the closest title.
+                            searchWikiTitle(title, requestId);
+                        } else {
+                            showBreedError(requestId);
+                        }
+                    }
+
+                    @Override
+                    public void onFailure(@NonNull Call<WikiSummary> call, @NonNull Throwable t) {
+                        if (requestId == breedRequestId) {
+                            showBreedError(requestId);
+                        }
+                    }
+                });
+    }
+
+    private void searchWikiTitle(String query, int requestId) {
+        ApiClient.wikipedia().searchTitle(query, 1, ApiClient.USER_AGENT)
+                .enqueue(new Callback<WikiSearchResponse>() {
+                    @Override
+                    public void onResponse(@NonNull Call<WikiSearchResponse> call,
+                                           @NonNull Response<WikiSearchResponse> response) {
+                        if (requestId != breedRequestId || isFinishing()) {
+                            return;
+                        }
+                        WikiSearchResponse body = response.body();
+                        if (response.isSuccessful() && body != null && body.pages != null
+                                && !body.pages.isEmpty()
+                                && body.pages.get(0).title != null
+                                && !body.pages.get(0).title.isEmpty()) {
+                            fetchSummary(body.pages.get(0).title, null, false, requestId);
+                        } else {
+                            showBreedError(requestId);
+                        }
+                    }
+
+                    @Override
+                    public void onFailure(@NonNull Call<WikiSearchResponse> call,
+                                          @NonNull Throwable t) {
+                        if (requestId == breedRequestId) {
+                            showBreedError(requestId);
+                        }
+                    }
+                });
+    }
+
+    private void showBreedSummary(WikiSummary summary, int requestId) {
+        if (requestId != breedRequestId || isFinishing()) {
+            return;
+        }
+        binding.breedProgress.setVisibility(View.GONE);
+        binding.breedCredit.setVisibility(View.VISIBLE);
+        binding.breedTitle.setText(summary.title == null || summary.title.isEmpty()
+                ? breedQuery : summary.title);
+
+        String text = summary.extract != null && !summary.extract.isEmpty()
+                ? summary.extract
+                : (summary.description == null ? "" : summary.description);
+        binding.breedExtract.setText(text);
+
+        if (summary.thumbnail != null && summary.thumbnail.source != null) {
+            showBreedImage(summary.thumbnail.source);
+        } else {
+            showBreedPlaceholder();
+        }
+
+        if ("dog".equals(pet.species) && pet.breed != null && !pet.breed.isEmpty()) {
+            loadDogCeoPhoto(pet.breed, requestId);
+        }
+    }
+
+    private void loadDogCeoPhoto(String breed, int requestId) {
+        String path = DogBreedCache.pathFor(this, breed);
+        if (path == null) {
+            return; // free typed breed: the Wikipedia picture stays
+        }
+        ApiClient.dog().randomBreedImage(path)
+                .enqueue(new Callback<DogImageResponse>() {
+                    @Override
+                    public void onResponse(@NonNull Call<DogImageResponse> call,
+                                           @NonNull Response<DogImageResponse> response) {
+                        if (requestId != breedRequestId || isFinishing()) {
+                            return;
+                        }
+                        DogImageResponse body = response.body();
+                        if (response.isSuccessful() && body != null
+                                && "success".equals(body.status)
+                                && body.message != null
+                                && body.message.startsWith("http")) {
+                            showBreedImage(body.message);
+                        }
+                        // on failure the Wikipedia thumbnail stays visible
+                    }
+
+                    @Override
+                    public void onFailure(@NonNull Call<DogImageResponse> call,
+                                          @NonNull Throwable t) {
+                        // no breed photo: keep the Wikipedia thumbnail
+                    }
+                });
+    }
+
+    private void showBreedImage(String url) {
+        binding.breedImage.setVisibility(View.VISIBLE);
+        binding.breedImage.setImageTintList(null);
+        binding.breedImage.setPadding(0, 0, 0, 0);
+        Glide.with(this).load(url).centerCrop().into(binding.breedImage);
+    }
+
+    private void showBreedPlaceholder() {
+        binding.breedImage.setVisibility(View.VISIBLE);
+        binding.breedImage.setImageTintList(
+                ContextCompat.getColorStateList(this, R.color.primary));
+        binding.breedImage.setImageResource(R.drawable.ic_paw);
+        int padding = (int) (12 * getResources().getDisplayMetrics().density);
+        binding.breedImage.setPadding(padding, padding, padding, padding);
+    }
+
+    private void showBreedError(int requestId) {
+        if (requestId != breedRequestId || isFinishing()) {
+            return;
+        }
+        binding.breedProgress.setVisibility(View.GONE);
+        binding.breedCredit.setVisibility(View.GONE);
+        binding.breedExtract.setText(R.string.error_network);
+        if (binding.breedImage.getVisibility() != View.VISIBLE) {
+            showBreedPlaceholder();
+        }
+        Snackbar.make(binding.getRoot(), R.string.error_network, Snackbar.LENGTH_LONG)
+                .setAction(R.string.action_retry, v -> {
+                    breedQuery = null;
+                    loadBreedInfo();
+                })
+                .show();
     }
 
     private void confirmDelete() {

@@ -17,8 +17,12 @@ import com.example.petcare.data.AppDatabase;
 import com.example.petcare.data.Pet;
 import com.example.petcare.data.PetDao;
 import com.example.petcare.databinding.ActivityAddEditPetBinding;
+import com.example.petcare.net.ApiClient;
+import com.example.petcare.net.DogBreed;
+import com.example.petcare.net.DogBreedsResponse;
 import com.example.petcare.util.AppExecutors;
 import com.example.petcare.util.DateUtils;
+import com.example.petcare.util.DogBreedCache;
 import com.example.petcare.util.PetUtils;
 import com.example.petcare.util.PhotoUtils;
 import com.example.petcare.util.SessionManager;
@@ -28,6 +32,10 @@ import java.io.File;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.List;
+
+import retrofit2.Call;
+import retrofit2.Callback;
+import retrofit2.Response;
 
 /**
  * One form used both to add a new pet and to edit an existing one.
@@ -78,6 +86,8 @@ public class AddEditPetActivity extends AppCompatActivity {
 
         setupSpeciesDropdown();
         setupSexDropdown();
+        // The breed list can be long, so show it as soon as the field is tapped.
+        binding.breedInput.setOnClickListener(v -> binding.breedInput.showDropDown());
         setupDateField();
         binding.choosePhotoButton.setOnClickListener(v -> pickImage.launch("image/*"));
         binding.saveButton.setOnClickListener(v -> savePet());
@@ -118,8 +128,13 @@ public class AddEditPetActivity extends AppCompatActivity {
         binding.sexInput.setText(selectedSex, false);
     }
 
-    /** Cats and birds use the local lists, dogs will use the Dog CEO API later. */
+    /** Cats and birds use local lists, dogs come from the Dog CEO API. */
     private void updateBreedSuggestions(String species) {
+        if ("dog".equals(species)) {
+            loadDogBreeds();
+            return;
+        }
+
         List<String> breeds = new ArrayList<>();
         if ("cat".equals(species)) {
             for (String breed : getResources().getStringArray(R.array.cat_breeds)) {
@@ -130,15 +145,68 @@ public class AddEditPetActivity extends AppCompatActivity {
                 breeds.add(breed);
             }
         }
+        setBreedAdapter(breeds);
+    }
 
+    private void setBreedAdapter(List<String> breeds) {
         if (breeds.isEmpty()) {
             binding.breedInput.setAdapter(null);
-        } else {
-            ArrayAdapter<String> adapter = new ArrayAdapter<>(this,
-                    android.R.layout.simple_list_item_1, breeds);
-            binding.breedInput.setAdapter(adapter);
-            binding.breedInput.setThreshold(1);
+            return;
         }
+        ArrayAdapter<String> adapter = new ArrayAdapter<>(this,
+                android.R.layout.simple_list_item_1, breeds);
+        binding.breedInput.setAdapter(adapter);
+        binding.breedInput.setThreshold(1);
+    }
+
+    /**
+     * Uses the breeds saved in SharedPreferences when possible, otherwise
+     * downloads the list once from Dog CEO. Free typing stays possible either
+     * way (the field is a simple AutoCompleteTextView).
+     */
+    private void loadDogBreeds() {
+        List<DogBreed> cached = DogBreedCache.get(this);
+        if (!cached.isEmpty()) {
+            setBreedAdapter(DogBreedCache.displayNames(cached));
+            return;
+        }
+
+        ApiClient.dog().listAllBreeds().enqueue(new Callback<DogBreedsResponse>() {
+            @Override
+            public void onResponse(Call<DogBreedsResponse> call,
+                                   Response<DogBreedsResponse> response) {
+                if (!"dog".equals(selectedSpecies)) {
+                    return;
+                }
+                DogBreedsResponse body = response.body();
+                if (!response.isSuccessful() || body == null
+                        || !"success".equals(body.status)) {
+                    showBreedsError();
+                    return;
+                }
+                List<DogBreed> breeds = DogBreedsResponse.flatten(body.message);
+                if (breeds.isEmpty()) {
+                    showBreedsError();
+                    return;
+                }
+                DogBreedCache.save(AddEditPetActivity.this, breeds);
+                setBreedAdapter(DogBreedCache.displayNames(breeds));
+            }
+
+            @Override
+            public void onFailure(Call<DogBreedsResponse> call, Throwable t) {
+                if ("dog".equals(selectedSpecies)) {
+                    showBreedsError();
+                }
+            }
+        });
+    }
+
+    private void showBreedsError() {
+        if (binding == null) {
+            return;
+        }
+        Snackbar.make(binding.getRoot(), R.string.error_network, Snackbar.LENGTH_LONG).show();
     }
 
     private void setupDateField() {

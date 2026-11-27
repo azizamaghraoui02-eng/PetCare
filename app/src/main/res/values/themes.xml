@@ -49,6 +49,7 @@
         <item name="textAppearanceLabelSmall">@style/TextAppearance.PetCare.LabelSmall</item>
 
         <item name="materialAlertDialogTheme">@style/ThemeOverlay.PetCare.Dialog</item>
+        <item name="popupMenuStyle">@style/Widget.PetCare.PopupMenu</item>
     </style>
 
     <!-- Light-mode specific window decorations. -->
@@ -139,6 +140,11 @@
         <item name="android:fontFamily">@font/comic_neue</item>
         <item name="fontFamily">@font/comic_neue</item>
         <item name="android:textAllCaps">false</item>
+    </style>
+
+    <style name="Widget.PetCare.PopupMenu" parent="Widget.Material3.PopupMenu">
+        <item name="android:popupBackground">@drawable/bg_popup_menu</item>
+        <item name="android:dropDownVerticalOffset">8dp</item>
     </style>
 
     <style name="ThemeOverlay.PetCare.Dialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">

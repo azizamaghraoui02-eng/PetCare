@@ -12,6 +12,8 @@ import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.app.AppCompatDelegate;
+import androidx.appcompat.widget.PopupMenu;
+import androidx.core.app.NotificationManagerCompat;
 import androidx.core.content.ContextCompat;
 
 import com.example.petcare.R;
@@ -76,8 +78,7 @@ public class MainActivity extends AppCompatActivity implements PetAdapter.Listen
         binding.addPetFab.setOnClickListener(v ->
                 startActivity(new Intent(this, AddEditPetActivity.class)));
         binding.moonToggle.setOnClickListener(v -> toggleTheme());
-        binding.avatarButton.setOnClickListener(v ->
-                startActivity(new Intent(this, ProfileActivity.class)));
+        binding.avatarButton.setOnClickListener(v -> showAvatarMenu());
 
         requestNotifications();
     }
@@ -112,6 +113,41 @@ public class MainActivity extends AppCompatActivity implements PetAdapter.Listen
     private boolean isNightMode() {
         return (getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK)
                 == Configuration.UI_MODE_NIGHT_YES;
+    }
+
+    /** The avatar opens a small menu: see the profile or log out. */
+    private void showAvatarMenu() {
+        PopupMenu popup = new PopupMenu(this, binding.avatarButton);
+        popup.getMenuInflater().inflate(R.menu.menu_avatar, popup.getMenu());
+        popup.setOnMenuItemClickListener(item -> {
+            if (item.getItemId() == R.id.action_profile) {
+                startActivity(new Intent(this, ProfileActivity.class));
+                return true;
+            } else if (item.getItemId() == R.id.action_logout) {
+                confirmLogout();
+                return true;
+            }
+            return false;
+        });
+        popup.show();
+    }
+
+    private void confirmLogout() {
+        new MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.logout_title)
+                .setMessage(R.string.logout_message)
+                .setNegativeButton(R.string.action_cancel, null)
+                .setPositiveButton(R.string.action_logout, (dialog, which) -> logout())
+                .show();
+    }
+
+    private void logout() {
+        SessionManager.logout(this);
+        NotificationManagerCompat.from(this).cancelAll();
+        Intent intent = new Intent(this, LoginActivity.class);
+        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        startActivity(intent);
+        finish();
     }
 
     /** Shows the first letter of the account name inside the round avatar. */

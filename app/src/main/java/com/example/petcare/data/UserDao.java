@@ -28,4 +28,7 @@ public interface UserDao {
 
     @Query("UPDATE users SET name = :name, email = :email WHERE id = :userId")
     int updateProfile(long userId, String name, String email);
+
+    @Query("UPDATE users SET salt = :salt, passwordHash = :passwordHash, iterations = :iterations WHERE id = :userId")
+    int updatePassword(long userId, String salt, String passwordHash, int iterations);
 }

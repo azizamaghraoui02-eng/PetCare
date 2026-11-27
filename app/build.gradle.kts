@@ -25,8 +25,16 @@ android {
         targetCompatibility = JavaVersion.VERSION_11
     }
 
+    signingConfigs {
+        // Sign the release APK with the debug keystore so it installs on any phone.
+        create("release") {
+            initWith(getByName("debug"))
+        }
+    }
+
     buildTypes {
         release {
+            signingConfig = signingConfigs.getByName("release")
             optimization {
                 enable = false
             }
